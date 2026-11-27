@@ -1,9 +1,19 @@
 import * as productosService from "../services/productos.service.js";
+import { validationResult } from "express-validator";
 
 export const getProductos = async (req, res) => {
   try {
-    const { categoriaId } = req.query;
-    const productosFiltrados = await productosService.findAllproductos(categoriaId);
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+      });
+    }
+
+    const { categoria } = req.query;
+    const productosFiltrados =
+      await productosService.findAllproductos(categoria);
 
     res.json(productosFiltrados);
   } catch (error) {
@@ -14,9 +24,17 @@ export const getProductos = async (req, res) => {
 
 export const getProductoById = async (req, res) => {
   try {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+      });
+    }
+
     const productoId = req.params.id;
 
-    const producto = await productsModel.findById(productoId);
+    const producto = await productosService.findByIdProducto(productoId);
 
     if (!producto) {
       return res.status(404).json({ error: "Producto no encontrado" });
