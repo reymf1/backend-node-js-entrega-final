@@ -32,14 +32,10 @@ export const getById = async (productoId) => {
   return { id: snapshot.id, ...snapshot.data() };
 };
 
-export const create = async ({ nombre, precio, categoriaId }) => {
-  const productRef = await addDoc(productosCollection, {
-    nombre,
-    precio,
-    categoriaId,
-  }); //Utiliza la función addDoc para agregar un nuevo documento a la colección de productos en Firebase. Se pasa como argumento la referencia a la colección (productsCollection) y un objeto que contiene los datos del nuevo producto (name, price, categoryId). La función devuelve una referencia al documento recién creado (productRef), que incluye el ID generado automáticamente por Firebase para ese documento.
+export const create = async (data) => {
+  const reference = await addDoc(productosCollection, data);
 
-  return { id: productRef.id, nombre, precio, categoriaId }; //devuelve un objeto que representa el producto recién creado, incluyendo su ID generado automáticamente por Firebase. Esto permite que el controlador que llama a esta función pueda enviar la respuesta al cliente con los datos del nuevo producto, confirmando que la operación de creación fue exitosa y proporcionando al cliente la información más reciente del recurso.
+  return { id: reference.id, ...data };
 };
 
 export const update = async (id, { nombre, precio, categoriaId }) => {

@@ -7,7 +7,7 @@ export const getProductos = async (req, res) => {
 
     if (!errors.isEmpty()) {
       return res.status(400).json({
-        errors: errors.array(),
+        errores: errors.array().map(({ path, msg }) => ({ path, msg })),
       });
     }
 
@@ -28,13 +28,13 @@ export const getProductoById = async (req, res) => {
 
     if (!errors.isEmpty()) {
       return res.status(400).json({
-        errors: errors.array(),
+        errores: errors.array().map(({ path, msg }) => ({ path, msg })),
       });
     }
 
     const productoId = req.params.id;
 
-    const producto = await productosService.findByIdProducto(productoId);
+    const producto = await productosService.findProductoById(productoId);
 
     if (!producto) {
       return res.status(404).json({ error: "Producto no encontrado" });
@@ -49,23 +49,21 @@ export const getProductoById = async (req, res) => {
 
 export const createProducto = async (req, res) => {
   try {
-    const { nombre, precio, categoriaId } = req.body ?? {}; //req.body es un objeto que contiene los datos enviados en el cuerpo de la solicitud HTTP. En este caso, estamos desestructurando el objeto para obtener las propiedades nombre, precio y categoriaId. Dichas propiedades se asignan a variables locales que tienen los mismos nombres. Por eso, se puede simplificar la asignación. Los signos de interrogación y los corchetes vacíos (?? {}) se utilizan para asignar un valor predeterminado en caso de que req.body sea null o undefined, evitando así errores al intentar acceder a sus propiedades.Si el valor de la izquierda del operador ?? es null o undefined, se devuelve el valor de la derecha (en este caso, un objeto vacío {}). Esto asegura que siempre tengamos un objeto para desestructurar, evitando errores si req.body no está definido.
-    console.log("Datos recibidos:", { nombre, precio, categoriaId });
+    const { nombre, precio, categoria, stock } = req.body ?? {};
 
-    if (
-      !nombre ||
-      precio === undefined ||
-      precio < 0 ||
-      categoriaId === undefined ||
-      categoriaId < 0
-    ) {
-      return res.status(422).json({ error: "Faltan datos del producto" });
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errores: errors.array().map(({ path, msg }) => ({ path, msg })),
+      });
     }
 
-    const nuevoProducto = await productsModel.create({
+    const nuevoProducto = await productosService.addProducto({
       nombre,
       precio,
-      categoriaId,
+      categoria,
+      stock,
     }); //Se llama a la función create del modelo de productos (productsModel) para crear un nuevo producto en la base de datos. Se pasa un objeto con las propiedades nombre, precio y categoriaId, que son los datos necesarios para crear el producto. La función create se encarga de agregar el nuevo producto a la base de datos y devuelve el objeto del producto recién creado.
 
     res.status(201).json(nuevoProducto); //Devuelve una respuesta con el código de estado 201 (Creado) y el objeto del nuevo producto en formato JSON. Esto indica que la creación del recurso fue exitosa y proporciona al cliente los detalles del nuevo producto creado.
