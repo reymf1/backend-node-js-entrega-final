@@ -9,5 +9,5 @@ npm init -y
 ## Paquetes
 
 ```bash
-npm install express firebase dotenv cors jsonwebtoken
+npm install express firebase dotenv cors jsonwebtoken express-validator
 ```
