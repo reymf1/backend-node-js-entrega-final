@@ -40,7 +40,7 @@ router.post(
     body("password")
       .isStrongPassword()
       .withMessage("La contraseña es incorrecta."),
-  ], //Esto es para validar los datos de entrada del usuario al iniciar sesión. Se utiliza express-validator para verificar que el correo electrónico sea válido y que la contraseña cumpla con los requisitos de seguridad. Si los datos no son válidos, se devolverá un mensaje de error al cliente.
+  ],
   login,
 );
 

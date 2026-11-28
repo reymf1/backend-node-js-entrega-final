@@ -7,6 +7,7 @@ import {
   getProductoById,
   createProducto,
 } from "../controllers/productos.controller.js";
+import { authenticateToken } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -41,6 +42,7 @@ router.get(
 
 router.post(
   "/",
+  authenticateToken,
   [
     body("nombre")
       .exists()
