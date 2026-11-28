@@ -1,9 +1,7 @@
 import express from "express";
 import cors from "cors";
-import productosRouter from "./src/routes/productos.routes.js"
-// import categoriesRouter from "./src/routes/categories.router.js";
-// import productsFirebaseRouter from "./src/routes/products.firebase.router.js";
-// import authRouter from "./src/routes/auth.router.js";
+import productosRouter from "./src/routes/productos.router.js";
+import authRouter from "./src/routes/auth.router.js";
 
 const app = express();
 
@@ -15,7 +13,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/productos", productosRouter);
-// app.use("/api/auth", authRouter);
+app.use("/api/user", authRouter);
 
 const PORT = process.env.PORT || 3000;
 

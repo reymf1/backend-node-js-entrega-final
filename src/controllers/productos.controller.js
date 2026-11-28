@@ -64,7 +64,7 @@ export const createProducto = async (req, res) => {
       precio,
       categoria,
       stock,
-    }); //Se llama a la función create del modelo de productos (productsModel) para crear un nuevo producto en la base de datos. Se pasa un objeto con las propiedades nombre, precio y categoriaId, que son los datos necesarios para crear el producto. La función create se encarga de agregar el nuevo producto a la base de datos y devuelve el objeto del producto recién creado.
+    });
 
     res.status(201).json(nuevoProducto); //Devuelve una respuesta con el código de estado 201 (Creado) y el objeto del nuevo producto en formato JSON. Esto indica que la creación del recurso fue exitosa y proporciona al cliente los detalles del nuevo producto creado.
 
