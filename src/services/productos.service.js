@@ -1,4 +1,10 @@
-import { update, create, getAll, getById } from "../models/productos.model.js";
+import {
+  getAll,
+  getById,
+  create,
+  update,
+  remove,
+} from "../models/productos.model.js";
 
 export const findAllproductos = async (categoria) => {
   return await getAll(categoria);
@@ -19,4 +25,8 @@ export const putProducto = async (id, { nombre, precio, categoria, stock }) => {
     categoria,
     stock,
   });
+};
+
+export const removeProducto = async (id) => {
+  return await remove(id);
 };

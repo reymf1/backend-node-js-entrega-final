@@ -50,11 +50,14 @@ export const update = async (id, { nombre, precio, categoria, stock }) => {
 };
 
 export const remove = async (id) => {
-  const docRef = doc(db, "productos", id); //Crea una referencia a un documento específico en la colección de productos de Firebase. Se utiliza la función doc para obtener una referencia al documento con el ID proporcionado (id) dentro de la colección "products". Esto permite realizar operaciones de lectura o escritura en ese documento específico.
-  const docSnap = await getDoc(docRef); //Obtiene el documento de Firebase utilizando la referencia creada anteriormente (docRef). La función getDoc devuelve un snapshot del documento, que contiene los datos del documento si existe. Esto permite acceder a los datos del producto específico en la base de datos de Firebase.
-  if (!docSnap.exists()) {
-    return null; //Devuelve null si el documento no existe en la base de datos. Esto permite que el controlador que llama a esta función pueda manejar el caso en el que el producto no existe y enviar una respuesta adecuada al cliente, como un error 404 (No encontrado).
+  const reference = doc(db, "productos", id);
+  const snapshot = await getDoc(reference);
+
+  if (!snapshot.exists()) {
+    return null;
   }
-  await deleteDoc(docRef); //Utiliza la función deleteDoc para eliminar el documento de Firebase. Se pasa como argumento la referencia al documento (docRef) que se desea eliminar. Esto permite borrar el producto existente de la base de datos de Firebase.
-  return { id: docSnap.id, ...docSnap.data() }; //Devuelve un objeto que representa el producto eliminado, incluyendo su ID y los datos del documento antes de ser eliminado. Esto permite que el controlador que llama a esta función pueda enviar la respuesta al cliente con los datos del producto eliminado, confirmando que la operación de eliminación fue exitosa.
+
+  await deleteDoc(reference);
+
+  return { id: snapshot.id, ...snapshot.data() };
 };

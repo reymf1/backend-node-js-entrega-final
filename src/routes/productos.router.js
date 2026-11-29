@@ -7,6 +7,7 @@ import {
   getProductoById,
   createProducto,
   updateProducto,
+  deleteProducto,
 } from "../controllers/productos.controller.js";
 import { authenticateToken } from "../middleware/auth.middleware.js";
 
@@ -140,6 +141,19 @@ router.put(
   updateProducto,
 );
 
-// router.delete("/:id", authenticateToken, deleteProducto);
+router.delete(
+  "/:id",
+  authenticateToken,
+  [
+    param("id")
+      .trim()
+      .notEmpty()
+      .withMessage("El ID es obligatorio")
+      .bail()
+      .isAlphanumeric()
+      .withMessage("El ID debe ser alfanumérico"),
+  ],
+  deleteProducto,
+);
 
 export default router;

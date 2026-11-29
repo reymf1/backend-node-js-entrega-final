@@ -107,15 +107,23 @@ export const updateProducto = async (req, res) => {
 
 export const deleteProducto = async (req, res) => {
   try {
-    const productoId = req.params.id; //No se convierte el parámetro de la ruta id en un número entero, ya que los IDs de los productos se manejan como cadenas en Firebase.
+    const productoId = req.params.id;
 
-    const removedProduct = await productsModel.remove(productoId);
+    const errors = validationResult(req);
 
-    if (!removedProduct) {
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errores: errors.array().map(({ path, msg }) => ({ path, msg })),
+      });
+    }
+
+    const removedProducto = await productosService.removeProducto(productoId);
+
+    if (!removedProducto) {
       return res.status(404).json({ error: "Producto no encontrado" });
     }
 
-    res.json(removedProduct);
+    res.json(removedProducto);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al eliminar el producto" });
