@@ -66,9 +66,7 @@ export const createProducto = async (req, res) => {
       stock,
     });
 
-    res.status(201).json(nuevoProducto); //Devuelve una respuesta con el código de estado 201 (Creado) y el objeto del nuevo producto en formato JSON. Esto indica que la creación del recurso fue exitosa y proporciona al cliente los detalles del nuevo producto creado.
-
-    console.log("Producto creado:", nuevoProducto); //Muestra en la consola del servidor un mensaje indicando que se ha creado un nuevo producto, junto con el array actualizado de productos. Esto es útil para fines de depuración y seguimiento de las operaciones realizadas en el servidor.
+    res.status(201).json(nuevoProducto);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al crear el producto" });
@@ -79,22 +77,21 @@ export const updateProducto = async (req, res) => {
   try {
     const productoId = req.params.id; //No se convierte el parámetro de la ruta id en un número entero, ya que los IDs de los productos se manejan como cadenas en Firebase.
 
-    const { nombre, precio, categoriaId } = req.body ?? {};
+    const { nombre, precio, categoria, stock } = req.body ?? {};
 
-    if (
-      !nombre ||
-      precio === undefined ||
-      precio < 0 ||
-      categoriaId === undefined ||
-      categoriaId < 0
-    ) {
-      return res.status(422).json({ error: "Faltan datos del producto" });
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errores: errors.array().map(({ path, msg }) => ({ path, msg })),
+      });
     }
 
-    const productoActualizado = await productsModel.update(productoId, {
+    const productoActualizado = await productosService.putProducto(productoId, {
       nombre,
       precio,
-      categoriaId,
+      categoria,
+      stock,
     });
 
     if (!productoActualizado) {

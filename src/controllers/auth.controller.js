@@ -62,8 +62,6 @@ export const login = async (req, res) => {
       return res.status(401).json({ error: "Email o contraseña incorrectos" });
     }
 
-    console.log("JWT_SECRET disponible:", Boolean(process.env.JWT_SECRET));
-
     const token = jwt.sign(
       { id: existingUser.id, email: existingUser.email },
       process.env.JWT_SECRET,
